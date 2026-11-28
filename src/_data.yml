@@ -62,8 +62,6 @@ footer_columns:
     links:
       - text: Main Website
         href: https://foreshock.io
-      - text: Support Us Financially
-        href: https://buymeacoffee.com/timthepost
       - text: Governance
         href: /governance/
       - text: Glossary
