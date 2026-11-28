@@ -12,7 +12,7 @@ tags:
   - Calls-For-Papers 
 ---
 
-[Aldous 2](https://foreshock.io/concepts/aldous.html) helped us demonstrate that [racism is a collapsible concept](https://blog.foreshock.io/posts/erasure-and-what-survives-the-subtraction/), and by that we mean we bring it to something called 0% (FP4) cosine similarity. In simpler terms: _we zero entire standard 4-bit floating point values that once held it_.
+[Aldous 2](https://foreshock.io/concepts/aldous.html) helped us demonstrate that [racism is a collapsible concept](https://blog.foreshock.io/posts/erasure-and-what-survives-the-subtraction/), and by that we mean we bring it to something called 0% (FP4 (4-byte/32-bit float)) cosine similarity. In simpler terms: _we zero  standard 4-byte floating point values that once held it_.
 
 In lay terms? You could just say that _it's really, really, REALLY gone._ By showing what changes when we completely erase it, we _also_ prove it was there, and through the collapse, we also show what's strongly built on it in any given vector. 
 
