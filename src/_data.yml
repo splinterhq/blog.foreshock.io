@@ -6,7 +6,7 @@ home:
   eyebrow: From The Human Affective Semantic Wavefront
   title: Understanding the nature of expressed human intent, one vector at a time.
   lead: >-
-    High-signal, low-noise observations from <a href="https://foreshock.io">the Foreshock semantic surfboard</a>.
+    High-signal, low-noise observations from <a href="https://foreshock.io">The Foreshock Project</a>.
   seismograph: false
   show_eyebrow: false
 
@@ -70,8 +70,6 @@ footer_columns:
         href: /licensing/
       - text: Source on Codeberg
         href: https://codeberg.org/timthepost/semsage
-      - text: Mastodon
-        href: https://mastodon.social/@foreshock
 
 # Metas plugin https://lume.land/plugins/metas/#description
 metas:
