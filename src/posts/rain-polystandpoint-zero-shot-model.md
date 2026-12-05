@@ -4,7 +4,7 @@ title: "Rain: A Polystandpoint Version of Aldous 2-0"
 subtitle: "Why isolated lived experiences, careful protocol, and sentences anyone can write belong in metric safety research."
 author: Tim Post
 date: 2026-12-05
-draft: true
+draft: false
 tags:
   - Rain
   - Aldous-2
@@ -29,7 +29,7 @@ reason to investigate what that motif was doing there.
 
 That was a useful beginning. It was not a sufficient view of a human life.
 
-<div style="min-height: 1em; margin-top: 1em;">
+<div style="min-height: 1em; margin: 1em 0 1em 0;">
 
 [![Rain Topological Graphic](/assets/posts/rain-1/rain.jpeg)](/posts/rain-polystandpoint-zero-shot-model/)
 
@@ -48,10 +48,10 @@ should help shape it do not need to be machine-learning researchers.
 
 The entry requirement is sentences, and that's a great way to introduce how "Rain"
 became a project. It began when [Susan Colantuono](https://www.bebusinesssavvy.com/t/flywheel-and-algorithm)
-contacted me after reading about related work on race presupposition, and within 
-a week we were seeing very compelling results that triggered me to pull in some 
-reinforcements and additional review, which I've hat-tipped in places where 
-reinforcement and corrections were made. 
+contacted me after reading about related work; within a week we were seeing very 
+compelling results that triggered me to pull in some reinforcements and additional
+review, which I've hat-tipped in places where reinforcement and corrections were 
+made throughout the project. 
 
 ## What we could see very plainly, even "flatly" in early data
 
@@ -201,6 +201,11 @@ researchers working under it - we are not a funded commercial lab.
 We're doing this work because they _can't_ due to circumstances, and they need 
 it to be right in order for it to be useful in creating change.
 
+The good news here, is, [SemSage already has self-guiding semantic editors](https://codeberg.org/timthepost/semsage/src/branch/main/app/exp)
+that can be repurposed to help the user know in advance if their contribution will
+meet the objective submission criteria or not. Math makes this call, not the human
+researchers.
+
 ## A mere sentence is a valid contribution!
 
 We want the bar for entry to remain low on purpose.
@@ -242,6 +247,10 @@ keep the author-composite context attached.
 The technical team can handle embedding, population construction, validation,
 and visualization. What we cannot responsibly manufacture from code is the
 knowledge of which distinctions matter in a life.
+
+We can (using math) make sure each contribution is at least useful for validating
+against language or concept drift. We treat volunteer labor as something to be 
+carefully conserved and curated.
 
 ## What we hope to learn
 
@@ -318,22 +327,43 @@ The most important question remains unanswered, and we need the answer:
 
 <br />
 
+## The architecture works beyond this study, too!
+
+This is a great start and very needed structural support to help drive a much-needed
+frank conversation about the prevalence of these much more subtle arcs in LLM advice 
+output, and how it's impacting things like early teen fiction, and future studies. This
+is one very _good_ all-around start and it feels great to contribute to.
+
+The engineering to do it [now exists in the SemSage 'main' branch](https://codeberg.org/timthepost/semsage/src/branch/main/README_polystandpoint.md); 
+what's needed now are the standpoint population phrase communities, which is why this
+post is so focused on diligence in collection, use, disclosure and licensing.
+
 We will find out, as a choir where there's univocality AND/OR univocity in response, 
-and through soloists when they differ. Through this we will also, through design of 
-the model, surface the standpoints most impacted so that priority begins to evidence 
-itself in a way that's commensurate with the surface of the problem.
+and through soloists when they differ. What's extra nice about this is, the natural
+structure of the data _will very likely_ already contain the prioritization requirement 
+for addressing them.
 
-Differentiating standpoint from epistemic commonality requires Aldous' specific LCE 
-architecture to understand the edges of all common modes.
+Differentiating standpoint from epistemic commonality requires the specific LCE 
+architecture we've been working on to understand the edges of all common modes, and we're 
+thrilled to engage with this successfully, at least initially, using those techniques.
 
-If you would like to help answer it, I am at `tim@foreshock.io`. Look for a more 
-formal (but early) paper on the actual math and egineering behind Rain very soon,
+## Next steps
+
+I am at `tim@foreshock.io` if you want to pick up the conversation from here. Look for a
+more formal (but early) paper on the actual math and egineering behind Rain very soon,
 mostly focusing on divergence from Aldous 2. I will also have a formal disclosure 
-*mostly* drafted by early 2027, minus the parts I hope to recruit additional 
+*mostly* drafted by early 2027, minus the parts that I hope to recruit additional 
 expertise to create.
+
+Once there's a solid plan for collecting the standpoint sets and the ability to manage it
+responsibly, we can get started on building! I look forward to contining to push it
+forward.
 
 ---
 
-Artifacts from this phase [are in this git repository](https://codeberg.org/ForeshockResearch/presupposition-deconstruction-phase-1). Additional validation is running as budget allows. 
+<sub>
 
-We'll continue in 2027!
+Artifacts from this phase [are in this git repository](https://codeberg.org/ForeshockResearch/presupposition-deconstruction-phase-1). Additional validation is running as budget allows; completion of a self-contained 
+verifiable case is expected by end of 2026 *to land in that repository*.
+
+</sub>

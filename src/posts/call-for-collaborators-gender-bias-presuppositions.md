@@ -14,9 +14,13 @@ tags:
 
 [Aldous 2](https://foreshock.io/concepts/aldous.html) helped us demonstrate that [racism is a collapsible concept](https://blog.foreshock.io/posts/erasure-and-what-survives-the-subtraction/), and by that we mean we bring it to something called 0% (FP4 (4-byte/32-bit float)) cosine similarity. In simpler terms: _we zero  standard 4-byte floating point values that once held it_.
 
-In lay terms? You could just say that _it's really, really, REALLY gone._ By showing what changes when we completely erase it, we _also_ prove it was there, and through the collapse, we also show what's strongly built on it in any given vector. 
-
 Aldous 2 currently scopes other concepts that have demonstrated to be very problematic in large language model types that we use today. Examples are commonly found in responses that are biased toward a user's _perceived_ gender and are also not necessarily in the best interests of answering a user's question accurately or even thoroughly.
+
+<div style="min-height: 1em; margin: 1em 0 1em 0;">
+
+[![Call For Collaborators On Gender Presuppositions On Whiteboard](/assets/posts/presuppositions-1/deconstructing-gender-bias.jpeg)](/posts/call-for-collaborators-gender-bias-presuppositions/)
+
+</div>
 
 This is a call to help broaden the exploratory nature of researching this phenomenon ethically and professionally, while also more formally inviting additional communities already currently concerned with precisely this kind impact on their daily lives and at work under the machine learning safety research big-top tent to collaborate.
 
@@ -270,4 +274,8 @@ even if initially accepted, for practical or mathematical purposes that weren't 
 Participation is open to anyone over the age of 18 with relevant expertise in the subject matter.
 
 Thanks for reading!
+
+---
+
+Modified 12/5/2026 - _Add image_.
 
