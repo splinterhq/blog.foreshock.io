@@ -95,6 +95,14 @@
   margin-top: 4px;
 }
 
+.post-details .post-tags .chip {
+  border-bottom-color: var(--border-strong);
+}
+
+.post-details .post-tags a.chip:hover {
+  border-color: var(--accent);
+}
+
 /* ============================================================ archive list
    A readout, not a stack of cards: the date column is fixed-width mono, the
    entry body takes the rest. On a narrow screen the column collapses and the
