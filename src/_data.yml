@@ -11,7 +11,7 @@ home:
   show_eyebrow: false
 
 # Static links appended to the navigation, after the menu pages
-menu_links: []
+menu_links: [ {href: "https://foreshock.io", text: "Main Site"} ]
 
 # The footer note under the logo
 footer_note: >-
