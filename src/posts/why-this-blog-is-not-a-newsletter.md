@@ -11,50 +11,32 @@ tags:
 The obvious way to run a project blog is to bolt a newsletter onto the marketing
 site and let someone else send it. This is not that, and the differences are the
 purpose of doing it in the first place. Open research is supposed to mean bringing 
-something to the hallway when you think it might be worth something.
+something to the hallway when you think it might be worth something. Our hallways
+are virtual, and they become silos if we aren't proactive about sharing our work
+and our thinking behind it frequently.
 
-Somehow, that turned into publishing only when you're ready to prove something. 
-It became turning a stream-of-consciousness into something highly-curated built
-more around the tastebuds of investors than terms real colleagues are actually
-investigating.
+<div style="min-height: 1em; margin: 1em 0 1em 0;">
+
+[![Not A LinkedIn Newsletter](/assets/posts/welcome/not-a-newsletter.jpeg)](/posts/why-this-blog-is-not-a-newsletter/)
+
+</div>
+
+Somehow, that turned into publishing only when you're ready to prove something,
+way before you asked anyone else what they thought of it. We can't be shocked 
+if we add sunlight as the last ingredient and people say it tastes funny.
 
 <!--more-->
 
-That's what marketing does to science, and why it can't be what drives the 
-directions this technology should take, which is whatever way the evidence we 
-uncover takes it, openly, where the plurality has equal access to decide what's
-safe _during_ the building process before changes become too costly to revisit.
-
-This is what goes *into* Tim's [LinkedIn Newsletter](#) which hopefully brings
-you here.
-
-## No analytics, no third parties
-
-This site sets no cookies, loads no fonts from anyone's CDN, and runs no
-analytics. The fonts are self-hosted and subset with Google's own
-`unicode-range` values, so a page with no accented characters fetches one
-`woff2` file and no more.
-
-The reasoning is the project's thesis applied to itself: a site arguing that
-classification should not require sending content to a third party cannot then
-report every reader to one. There is no exception carved out for "just the page
-views".
-
 ## High-signal, modestly-paced updates
 
-Sometimes things move really fast and there's not a lot of time to get an article
-to capture something that could be useful to others written down in time to keep
-up with the next tasks in a project, but generally, a post only happens when there 
-is something _new_ to talk about _because we plan to talk more about it_.
+While we do publish some tutorial-style content that we hope helps some of the
+math necessary to grok the code easier to digest, we don't ask for people's 
+attention unless we actually have something meaningful to say.
 
-Occasionally there's an article that talks about why a design decision was made, or
-what a feature exists.
+At least, ***we think it's meaningful at the time*** even if it later turns out
+to be us chasing our own tail foolishly.
 
-Eveyrone here is busy and optimizes as best they can for others when considering the
-ask and what someone else needs to help with it. We're inviting collaboration, not
-lecturing. 
-
-Okay, sometimes there's a little lecturing.
+We also try to tag consistently and faithfully. 
 
 ## The feed is the subscription
 
@@ -70,11 +52,16 @@ A reader can take the feed, filter it, read it in whatever they already use, and
 cancel by not reading. That is a smaller promise than an email list, and it is
 one the project can actually keep.
 
+We only send people email during disclosed surveys and don't want to do anything 
+that would make it harder for our email notifications to be delivered. You won't 
+hear from us via email unless you sign up to hear from us and are expecting 
+something.
+
 ## Posts say when they are wrong
 
 The rule for everything published here: if a number is measured, it says how,
-and if it is not measured, it says **provisional**. Three examples from recent
-posts, so the pattern is visible rather than promised:
+and if it is not measured, it says **provisional**. Here are some examples of that
+from some recent posts, so the pattern is visible rather than promised:
 
 - The corpus-drag figure from
   [erasure](/posts/erasure-and-what-survives-the-subtraction/) was wrong, was
@@ -84,7 +71,9 @@ posts, so the pattern is visible rather than promised:
 - Trip thresholds are parsed and stored but **not** enforced server-side yet.
   The studio says "would trip" for exactly that reason.
 
-A blog that only ever publishes wins is marketing with a publication date.
+Our in-progress papers are kept under version control (public) for just this 
+reason. Unfortunately, notifying anyone interested on every change would not
+be feasible for us right now. 
 
 ## Everything is CC-0
 
@@ -99,18 +88,8 @@ the parts that should travel furthest.
 
 Code is Apache-2. See [licensing](/licensing).
 
-## Comments, when a post has them
+## We don't host comments
 
-Some posts carry a Mastodon or Bluesky link and render replies fetched at read
-time from that post's thread. It is the only place on this site where a request
-leaves the visitor's browser to somewhere else, and it is opt-in per post: a
-post without a comment link loads no third-party script at all.
-
-If you would rather reply here than on a social network, the source repositories
-take issues and pull requests, and Git is not GitHub-specific — they live on
-[Codeberg](https://codeberg.org/timthepost/semsage).
-
----
-
-_The main site has the concept documentation, the glossary and the governance
-statement. This one is where the reasoning between the releases goes._
+If you have ideas, [please head to Codeberg](https://codeberg.org/timthepost/semsage)
+and open a ticket, or send an email to `tim@foreshock.io` if you'd rather collaborate
+that way, or to schedule a call.
