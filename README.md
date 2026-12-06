@@ -24,6 +24,29 @@ deno task cms       # the Lume CMS editor
 Requires Deno 2 and network access on the first build (Lume and the plugins are
 fetched from jsDelivr and npm).
 
+## Deploying to Cloudflare Workers
+
+The site is deployed as a Workers Static Assets project. Lume builds the static
+site into `_site/`, and Wrangler uploads that directory to Cloudflare. Install
+the Wrangler dependency once, then authenticate with the Cloudflare account that
+owns `blog.foreshock.io`:
+
+```sh
+npm install
+npx wrangler login
+npm run deploy
+```
+
+`wrangler.toml` configures the existing `blog.foreshock.io` hostname as a
+custom domain. For a local production-like preview:
+
+```sh
+npm run preview
+```
+
+The deploy command intentionally builds first, so `_site/` is always generated
+from the current source rather than relying on checked-in build output.
+
 ## What it does
 
 - **Posts** in `src/posts/*.md`, with title, subtitle, author, date, tags,

@@ -5,6 +5,7 @@
     "lume/jsx-runtime": "https://cdn.jsdelivr.net/gh/oscarotero/ssx@0.1.12/jsx-runtime.ts"
   },
   "lock": false,
+  "nodeModulesDir": "auto",
   "tasks": {
     "lume": {
       "description": "Run Lume command",

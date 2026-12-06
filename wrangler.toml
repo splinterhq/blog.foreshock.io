@@ -1,0 +1,13 @@
+name = "blog-foreshock-io"
+compatibility_date = "2025-03-01"
+
+# Lume produces the complete static site before Wrangler deploys it.
+[assets]
+directory = "./_site"
+not_found_handling = "404-page"
+
+# The zone is already managed by Cloudflare. This makes the Worker available
+# at the site's existing hostname when `wrangler deploy` is run.
+[[routes]]
+pattern = "blog.foreshock.io"
+custom_domain = true

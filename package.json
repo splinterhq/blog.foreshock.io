@@ -1,0 +1,14 @@
+{
+  "name": "blog-foreshock-io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "deno task build",
+    "dev": "deno task serve",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
