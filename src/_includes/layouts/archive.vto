@@ -40,7 +40,16 @@ layout: layouts/base.vto
       </nav>
     {{ /if }}
 
-    <div id="search"></div>
+    {{# Pagefind's component UI (Lume 4). The plugin emits the component JS/CSS
+        as /pagefind-ui.{js,css} (see plugins.ts); both are only loaded here,
+        on the first archive page where the search box lives. #}}
+    <div class="search">
+      <pagefind-input></pagefind-input>
+      <pagefind-summary></pagefind-summary>
+      <pagefind-results></pagefind-results>
+    </div>
+    <link rel="stylesheet" href="/pagefind-ui.css">
+    <script src="/pagefind-ui.js" type="module"></script>
   {{ /if }}
 
   {{ include "templates/post-list.vto" { postslist: results } }}

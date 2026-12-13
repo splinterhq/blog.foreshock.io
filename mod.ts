@@ -1,7 +1,5 @@
 import plugins, { Options } from "./plugins.ts";
 
-import "lume/types.ts";
-
 export type { Options } from "./plugins.ts";
 
 export default function (options: Partial<Options> = {}) {
@@ -14,9 +12,9 @@ export default function (options: Partial<Options> = {}) {
     // homepage. Content is deliberately NOT here — posts and pages belong to
     // the site using the theme, not to the theme.
     //
-    // The glob patterns are how jsDelivr resolves a remote folder, so they are
-    // all anchored with a leading slash; a relative pattern silently matches
-    // nothing and the consumer gets a theme with no layouts.
+    // In Lume 4 the `remote` method doubles as the old `remoteFile`/`remote`:
+    // a missing local file matching one of these globs falls back to the same
+    // path under the theme's source directory.
     site.remote("/", import.meta.resolve("./src"), [
       "/_data.yml",
       "/_data/**/*",

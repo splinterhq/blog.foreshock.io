@@ -16,13 +16,13 @@ structure was inherited from it.
 ## Quick start
 
 ```sh
-deno task serve     # dev server on http://localhost:3000
-deno task build     # static site in ./_site
-deno task cms       # the Lume CMS editor
+npm install         # once, and after any dependency change
+npm run serve       # dev server + CMS editor on http://localhost:3000
+npm run build       # static site in ./_site
 ```
 
-Requires Deno 2 and network access on the first build (Lume and the plugins are
-fetched from jsDelivr and npm).
+Requires Node 24 LTS. The CMS editor is served by the dev server at
+`http://localhost:3000/admin` (there is no separate command for it in Lume 4).
 
 ## Deploying to Cloudflare Workers
 
@@ -105,7 +105,7 @@ timezone.
 | `_config.ts`               | Lume configuration. Sets the site origin used for absolute URLs.              |
 | `plugins.ts`               | Every plugin, the feed and Pagefind settings, and the markdown preprocessing. |
 | `callouts.ts`              | The `::: name` markdown-it plugin.                                            |
-| `mod.ts`                   | The theme entry point: what a consuming site gets.                            |
+| `mod.ts`                   | The legacy theme entry point (Lume 3's `mod.ts` theme; see “Using this as a theme”). |
 | `_cms.ts`                  | Lume CMS configuration for settings, posts and pages.                         |
 | `src/_data.yml`            | Site settings: homepage copy, navigation, footer, meta tags.                  |
 | `src/_data/i18n.yml`       | Every user-facing string that is not content.                                 |
@@ -131,25 +131,15 @@ the decorative hairlines heavy.
 
 ## Using this as a theme
 
-`mod.ts` exports the theme. The consuming site needs nothing from `src/` except
-its own content:
+`mod.ts` is the theme entry point from the Lume 3 layout: it hands a consuming
+site the data, layouts, templates, stylesheet, fonts, runtime, archive
+generators and homepage as remote files. This repo is used as its own theme in
+practice, so the file is kept for reference only.
 
-```ts
-// _config.ts of the consuming site
-import lume from "lume/mod.ts";
-import theme from "theme/mod.ts";
-
-const site = lume();
-
-site.use(theme());
-
-export default site;
-```
-
-Anything the theme ships — data, layouts, templates, stylesheet, fonts, runtime,
-the archive generators, the homepage — arrives as a remote file; posts and pages
-are yours. `test/` is exactly that arrangement with one markdown file in it, and
-`cd test && deno task build` builds it.
+Lume 4 themes are npm packages (`@lumeland/theme-*`) rather than a `mod.ts`
+you import, so a consuming site would install this as a package instead. The
+`test/` directory is a Deno-era harness for that arrangement and has not been
+migrated; it does not participate in the site build.
 
 ## Licence
 

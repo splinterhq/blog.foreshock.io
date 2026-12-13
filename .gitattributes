@@ -2,5 +2,4 @@
 
 /.gitattributes export-ignore
 /.gitignore export-ignore
-/deno.json export-ignore
 /test export-ignore

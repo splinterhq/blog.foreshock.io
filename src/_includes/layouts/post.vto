@@ -22,16 +22,20 @@ layout: layouts/base.vto
 </header>
 
 <div class="container">
-  <div class="mlayout{{ if !toc?.length }} mlayout--no-toc{{ /if }}">
-    {{ if toc?.length }}
+  <div class="mlayout{{ if !hasToc }} mlayout--no-toc{{ /if }}">
+    {{# The toc plugin (Lume 4) fills the `[toc]` element after the page is
+        rendered, scanning the headings inside the `post-body` id below. The
+        rail is only rendered when the preprocess hook found a heading level
+        worth indexing; see `hasToc` in plugins.ts. #}}
+    {{ if hasToc }}
       <nav class="mnav" data-scrollspy aria-label="{{ i18n.nav.on_this_page }}">
         <span class="label">{{ i18n.nav.on_this_page }}</span>
-        {{ include "templates/toc.vto" { items: toc } }}
+        <div toc="post-body"></div>
       </nav>
     {{ /if }}
 
     <div class="mbody">
-      <article class="post" data-pagefind-body data-title="{{ title }}" data-pagefind-index-attrs="data-title">
+      <article class="post" id="post-body" data-pagefind-body data-title="{{ title }}" data-pagefind-index-attrs="data-title">
         <div class="prose">
 {{ content }}
         </div>

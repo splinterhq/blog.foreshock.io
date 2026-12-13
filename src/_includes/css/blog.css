@@ -442,29 +442,28 @@
 }
 
 /* ============================================================ table of contents
-   The rail is .mnav (nav.css/layout.css); this only adds the nested levels
-   that the toc plugin emits for h3/h4. */
+   The rail is .mnav (nav.css/layout.css). The toc plugin now emits a plain
+   <ol> of <li><a>, with nested <ol> for h3/h4 levels. */
 
-.mnav ol,
-.mnav .toc-list {
+.mnav ol {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.mnav .toc-list ol {
+.mnav ol ol {
   padding-left: 12px;
   border-left: 1px solid var(--border);
   margin-top: 4px;
 }
 
-.mnav .toc-list a {
+.mnav ol ol a {
   font-size: 0.72rem;
   padding: 4px 12px;
   opacity: 0.85;
 }
 
-.mnav .toc-list a:hover {
+.mnav ol ol a:hover {
   opacity: 1;
 }
 
@@ -475,162 +474,41 @@
 }
 
 /* ============================================================ search
-   Pagefind's UI with its own reset turned off (plugins.ts), so these rules
-   are the whole of its appearance. Class names come from Pagefind itself and
-   are not ours to rename. */
+   Pagefind's component UI (web components) is themed entirely through the
+   `--pf-*` custom properties. They are scoped to .search so the site's own
+   tokens win regardless of where Pagefind's assets are loaded, and because
+   the values resolve through var(--…) the light/dark flip that variables.css
+   already does applies here automatically. */
 
-#search {
+.search {
   margin-top: clamp(24px, 3vw, 34px);
+  --pf-text: var(--text);
+  --pf-text-secondary: var(--dim);
+  --pf-text-muted: var(--muted);
+  --pf-background: var(--bg);
+  --pf-border: var(--border-ui);
+  --pf-border-focus: var(--accent);
+  --pf-hover: var(--surface-2);
+  --pf-mark: var(--accent);
+  --pf-font: var(--font-body);
+  --pf-input-height: 44px;
+  --pf-input-font-size: 0.86rem;
+  --pf-result-title-font-size: 1.05rem;
+  --pf-result-excerpt-font-size: 0.92rem;
+  --pf-border-radius: var(--r-md);
 }
 
-.pagefind-ui {
-  font-family: var(--font-body);
-  color: var(--text);
-}
-
-.pagefind-ui__search-input {
-  width: 100%;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border-ui);
-  border-radius: var(--r-md);
-  padding: 11px 14px;
-  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast)
-    var(--ease);
-}
-
-.pagefind-ui__search-input::placeholder {
-  color: var(--faint);
-}
-
-.pagefind-ui__search-input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
-}
-
-.pagefind-ui__search-hint {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--dim);
+.search pagefind-summary {
+  display: block;
   margin-top: 10px;
-}
-
-.pagefind-ui__search-hint kbd {
   font-family: var(--font-mono);
-  font-size: 0.9em;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-sm);
-  padding: 1px 5px;
-  background: var(--surface-2);
-  color: var(--muted);
-}
-
-.pagefind-ui__results-list {
-  list-style: none;
-  padding: 0;
-  margin: 26px 0 0;
-}
-
-.pagefind-ui__results-list > li {
-  padding-block: 18px;
-  border-bottom: 1px solid var(--border);
-}
-
-.pagefind-ui__title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.05rem;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  margin: 0;
-}
-
-.pagefind-ui__title a {
-  color: var(--text);
-  text-decoration: none;
-  transition: color var(--t-fast) var(--ease);
-}
-
-.pagefind-ui__title a:hover {
-  color: var(--accent);
-}
-
-.pagefind-ui__meta {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--dim);
-  margin-top: 6px;
-}
-
-.pagefind-ui__meta-type {
-  color: var(--accent);
-  margin-right: 0.6em;
-}
-
-.pagefind-ui__result-excerpt {
-  font-size: 0.92rem;
-  color: var(--muted);
-  margin-top: 8px;
-}
-
-.pagefind-ui__result-excerpt mark {
-  background: var(--accent-glow);
-  color: var(--accent);
-  border-radius: 2px;
-  padding: 0 2px;
-}
-
-.pagefind-ui__filters {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--dim);
 }
 
-.pagefind-ui__filter-value {
-  border: 1px solid var(--border-strong);
-  border-radius: 100px;
-  padding: 4px 11px;
-  color: var(--dim);
-}
-
-.pagefind-ui__filter-value:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.pagefind-ui__empty {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--dim);
-  padding-block: 22px;
-  border-bottom: 1px solid var(--border);
-}
-
-.pagefind-ui__message {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-  padding-block: 18px;
-}
-
-.pagefind-ui__load-more {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent);
-  background: none;
-  border: 1px solid var(--border-ui);
-  border-radius: var(--r-md);
-  padding: 9px 16px;
-  margin-top: 22px;
-  width: 100%;
-  transition: border-color var(--t-fast) var(--ease);
-}
-
-.pagefind-ui__load-more:hover {
-  border-color: var(--accent);
+.search pagefind-results {
+  display: block;
+  margin-top: 18px;
 }
 
 /* ============================================================ comments

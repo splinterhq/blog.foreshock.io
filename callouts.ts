@@ -16,9 +16,7 @@
 //   → <div class="callout callout--warning" role="note">
 //       <span class="label">Warning</span> … </div>
 
-import container from "npm:markdown-it-container@4.0.0";
-
-import "lume/types.ts";
+import container from "markdown-it-container";
 
 /** The slice of markdown-it's surface this plugin touches. Typing it here
  *  rather than importing markdown-it's own types keeps the dependency to the

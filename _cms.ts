@@ -1,6 +1,6 @@
-import lumeCMS from "lume/cms/mod.ts";
+import createCms from "@lumeland/cms";
 
-const cms = lumeCMS();
+const cms = createCms();
 
 /** Normalise a page URL: leading slash, trailing slash, empty = derive. */
 const url: Lume.CMS.Field = {

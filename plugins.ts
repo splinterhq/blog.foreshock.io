@@ -1,25 +1,22 @@
-import lightningcss from "lume/plugins/lightningcss.ts";
-import basePath from "lume/plugins/base_path.ts";
-import slugifyUrls from "lume/plugins/slugify_urls.ts";
-import resolveUrls from "lume/plugins/resolve_urls.ts";
-import metas from "lume/plugins/metas.ts";
-import date, { Options as DateOptions } from "lume/plugins/date.ts";
-import readingInfo from "lume/plugins/reading_info.ts";
-import prism, { Options as PrismOptions } from "lume/plugins/prism.ts";
-import terser from "lume/plugins/terser.ts";
-import robots from "lume/plugins/robots.ts";
-import sitemap, { Options as SitemapOptions } from "lume/plugins/sitemap.ts";
-import feed, { Options as FeedOptions } from "lume/plugins/feed.ts";
-import pagefind, { Options as PagefindOptions } from "lume/plugins/pagefind.ts";
-import favicon, { Options as FaviconOptions } from "lume/plugins/favicon.ts";
-import { merge } from "lume/core/utils/object.ts";
-import toc from "https://deno.land/x/lume_markdown_plugins@v0.9.0/toc.ts";
-import image from "https://deno.land/x/lume_markdown_plugins@v0.9.0/image.ts";
-import footnotes from "https://deno.land/x/lume_markdown_plugins@v0.9.0/footnotes.ts";
+import lightningcss from "@lumeland/plugin-lightningcss";
+import basePath from "@lumeland/plugin-base-path";
+import slugifyUrls from "@lumeland/plugin-slugify-urls";
+import resolveUrls from "@lumeland/plugin-resolve-urls";
+import metas from "@lumeland/plugin-metas";
+import date, { Options as DateOptions } from "@lumeland/plugin-date";
+import readingInfo from "@lumeland/plugin-reading-info";
+import prism, { Options as PrismOptions } from "@lumeland/plugin-prism";
+import terser from "@lumeland/plugin-terser";
+import robots from "@lumeland/plugin-robots";
+import sitemap, { Options as SitemapOptions } from "@lumeland/plugin-sitemap";
+import feed, { Options as FeedOptions } from "@lumeland/plugin-feed";
+import pagefind, { Options as PagefindOptions } from "@lumeland/plugin-pagefind";
+import favicon, { Options as FaviconOptions } from "@lumeland/plugin-favicon";
+import toc from "@lumeland/plugin-toc";
+import footnotes from "@lumeland/plugin-markdown-footnotes";
+import { merge } from "@lumeland/core/utils/object.ts";
 import callouts from "./callouts.ts";
 import imageLinks from "./image_links.ts";
-
-import "lume/types.ts";
 
 export interface Options {
   /**
@@ -37,13 +34,6 @@ export interface Options {
 }
 
 export const defaults: Options = {
-  prism: {
-    // Load each language on demand from the fence that names it. Without this
-    // Prism runs with nothing loaded and a `lua` fence comes out unhighlighted
-    // but still marked up as a lua block, which looks like a bug rather than a
-    // setting.
-    autoloadLanguages: true,
-  },
   feed: {
     output: ["/feed.xml", "/feed.json"],
     query: "type=post",
@@ -58,15 +48,13 @@ export const defaults: Options = {
     },
   },
   pagefind: {
-    // The design system owns the type and the surfaces, so Pagefind's own
-    // reset is turned off and .pagefind-ui is styled in css/search.css
-    // instead. Search is injected into any element with this id.
-    ui: {
-      containerId: "search",
-      resetStyles: false,
-      showImages: false,
-      excerptLength: 0,
-      showSubResults: false,
+    // The design system owns the search surface, not Pagefind's own component
+    // CSS, so the component UI assets are emitted as standalone files and
+    // themed from css/blog.css via the `--pf-*` custom properties. They are
+    // only referenced by the archive page (see archive.vto).
+    componentUI: {
+      cssFile: "/pagefind-ui.css",
+      jsFile: "/pagefind-ui.js",
     },
   },
   favicon: {
@@ -97,7 +85,7 @@ function plainText(source: string): string {
     .trim();
 
   return text.length > 155
-    ? `${text.slice(0, 152).replace(/\s\S*$/, "")}…`
+    ? `${text.slice(0,152).replace(/\s\S*$/, "")}…`
     : text;
 }
 
@@ -134,10 +122,12 @@ export default function (userOptions?: Options) {
       // The heading ids are what the table of contents and the scrollspy link
       // to. The visible anchor link inside each heading is switched off: this
       // design does not make headings clickable, and a wrapped anchor turns
-      // every h2 into an underlined accent-coloured link.
+      // every h2 into an underlined accent-coloured link. In Lume 4 the toc
+      // plugin scans the rendered HTML for a `[toc]` element (see post.vto)
+      // instead of filling page data, so `hasToc` is computed here so the
+      // layout can still decide whether to reserve the rail.
       .use(toc({ anchor: false }))
       .use(footnotes())
-      .use(image())
       .use(prism(options.prism))
       .use(pagefind(options.pagefind))
       .use(sitemap(options.sitemap))
@@ -172,14 +162,25 @@ export default function (userOptions?: Options) {
             );
           }
 
+          // Whether the rendered page will grow a table of contents. The toc
+          // plugin itself only fills the `[toc]` element after the page is
+          // rendered, so the layout cannot read an already-built toc; this
+          // boolean is how a post without headings collapses back to a single
+          // column. Code fences are stripped first so a "##" inside a sample
+          // never manufactures a rail.
+          const prose = body.replace(
+            /```[\s\S]*?```|~~~[\s\S]*?~~~/g,
+            "",
+          );
+          page.data.hasToc = /^#{2,6}\s/m.test(prose);
+
           // Dates are rendered in UTC, here, at build time.
           //
           // A front matter date of 2026-06-18 parses to midnight UTC, and a
           // formatter running in any timezone west of Greenwich renders it as
           // the 17th. That is a build-machine artefact, not a fact about the
           // post, so the three strings the templates actually use are computed
-          // once with an explicit zone instead of at render time. `TZ` in the
-          // deno task would fix this too, except Deno ignores task-level env.
+          // once with an explicit zone instead of at render time.
           if (page.data.date) {
             const when = new Date(page.data.date);
             page.data.dateISO = when.toISOString();
@@ -198,7 +199,8 @@ export default function (userOptions?: Options) {
     // js/main.js only imports it on a page that actually renders a
     // <mastodon-comments> element, so a post without comments — and every page
     // that is not a post — makes no request to any third party at all.
-    site.remoteFile(
+    // (`remoteFile` was folded into `remote` in Lume 4.)
+    site.remote(
       "/js/comments.js",
       "https://cdn.jsdelivr.net/npm/@oom/mastodon-comments@0.3.2/src/comments.js",
     );

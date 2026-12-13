@@ -17,8 +17,6 @@
 // An image that is already a link — [![alt](src)](href) — is left alone. Nested
 // <a> is invalid HTML and browsers quietly "fix" it by dropping one of them.
 
-import "lume/types.ts";
-
 /** The slice of markdown-it's renderer this plugin replaces. Typed here, as
  *  callouts.ts types the container API, rather than imported: markdown-it is
  *  already on the site by way of markdown-it-container, but its own types are
