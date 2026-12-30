@@ -31,15 +31,15 @@ are, or from our life experience, or both.
 
 </div>
 
-[Aldous 2-0](https://foreshock.io/concepts/aldous/) fills the observation gap in creative
-ways using deterministic and privacy-respecting Geometric Deep Learning techniques 
-to break down the "spectrum" in ways it can be integrated with more precise estimation.
+Aldous 2 fills the observation gap in creative ways using deterministic and 
+privacy-respecting Geometric Deep Learning techniques to break down the "spectrum" 
+in ways it can be integrated with more precise estimation.
 
 <!--more-->
 
 Aldous is novel, has a lot of features including a linear concept erasure API and works in O(1)
 time across huge volumes. You might want to spend some time checking it out, and its 
-[associated technical paper](https://codeberg.org/timthepost/semsage/src/branch/main/docs/Aldous_2-0.pdf).
+[associated technical paper]https://github.com/splinterhq/semsage/blob/main/docs/Aldous_2-0.pdf).
 
 It was initially positioned for Trust & Safety as an inline component, but was born out of a need
 for something that could observe a variety of sources on the same scale without string matching
@@ -356,6 +356,6 @@ The collectors are still systemd units. Only the web service was removed.
  
 I estimate sometime early next year, especially if someone wants to help. 
 
-If you want to run it, the source is on [Codeberg](https://codeberg.org/timthepost/semsage)!
+If you want to run it, the source is on [Codeberg](https://github.com/splinterhq/semsage)!
 
 Open something there or 

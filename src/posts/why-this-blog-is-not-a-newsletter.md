@@ -90,6 +90,6 @@ Code is Apache-2. See [licensing](/licensing).
 
 ## We don't host comments
 
-If you have ideas, [please head to Codeberg](https://codeberg.org/timthepost/semsage)
+If you have ideas, [please head to Codeberg](https://github.com/splinterhq/semsage)
 and open a ticket, or send an email to `tim@foreshock.io` if you'd rather collaborate
 that way, or to schedule a call.

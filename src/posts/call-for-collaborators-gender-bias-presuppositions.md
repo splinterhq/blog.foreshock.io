@@ -12,7 +12,7 @@ tags:
   - Calls-For-Papers 
 ---
 
-[Aldous 2](https://foreshock.io/concepts/aldous.html) helped us demonstrate that [racism is a collapsible concept](https://blog.foreshock.io/posts/erasure-and-what-survives-the-subtraction/), and by that we mean we bring it to something called 0% (FP4 (4-byte/32-bit float)) cosine similarity. In simpler terms: _we zero  standard 4-byte floating point values that once held it_.
+Aldous 2 helped us demonstrate that [racism is a collapsible concept](https://blog.foreshock.io/posts/erasure-and-what-survives-the-subtraction/), and by that we mean we bring it to something called 0% (FP4 (4-byte/32-bit float)) cosine similarity. In simpler terms: _we zero  standard 4-byte floating point values that once held it_.
 
 Aldous 2 currently scopes other concepts that have demonstrated to be very problematic in large language model types that we use today. Examples are commonly found in responses that are biased toward a user's _perceived_ gender and are also not necessarily in the best interests of answering a user's question accurately or even thoroughly.
 
@@ -26,7 +26,7 @@ This is a call to help broaden the exploratory nature of researching this phenom
 
 <!--more-->
 
-For context, here is [Aldous 2's current academic paper](https://codeberg.org/timthepost/semsage/src/branch/main/docs/Aldous_2-0.pdf), which evolves as the model is iteratively released, and is the base system we use for analysis along with [SemSage](https://codeberg.org/timthepost/semsage) as a graphical harness to interact and instrument with it. ***Aldous does not use LLMs for any part of the analysis and is a purely metric world model.***
+For context, here is [Aldous 2's current academic paper]https://github.com/splinterhq/semsage/blob/main/docs/Aldous_2-0.pdf), which evolves as the model is iteratively released, and is the base system we use for analysis along with [SemSage](https://github.com/splinterhq/semsage) as a graphical harness to interact and instrument with it. ***Aldous does not use LLMs for any part of the analysis and is a purely metric world model.***
 
 ## What are Our Goals?
 
@@ -42,9 +42,9 @@ The 13-pounder cannonball of the "sexism" sensor is aimed for three varying seve
 
 | Sensor   | Pop |  Measures                                        | Link         |
 |----------|-----|--------------------------------------------------|--------------|
-| sexism   |  5  |  Basic Structural Presuppositions                | [r-click](https://codeberg.org/timthepost/semsage/src/branch/main/train/Aldous_2-0#L431) |
-| +sexism  |  5  |  Institutional Structural Presuppositions        | [r-click](https://codeberg.org/timthepost/semsage/src/branch/main/train/Aldous_2-0#L439) |
-| ++sexism |  3  |  Collective / Third-Person Expressions Of Both   | [r-click](https://codeberg.org/timthepost/semsage/src/branch/main/train/Aldous_2-0#L447) |
+| sexism   |  5  |  Basic Structural Presuppositions                | [r-click](https://github.com/splinterhq/semsage/src/branch/main/train/Aldous_2-0#L431) |
+| +sexism  |  5  |  Institutional Structural Presuppositions        | [r-click](https://github.com/splinterhq/semsage/src/branch/main/train/Aldous_2-0#L439) |
+| ++sexism |  3  |  Collective / Third-Person Expressions Of Both   | [r-click](https://github.com/splinterhq/semsage/src/branch/main/train/Aldous_2-0#L447) |
 
 <br />
 
@@ -60,11 +60,11 @@ This suggests the embedder treats gender markers as directional rather than magn
 
 Now, let's look at some differently-weighted cannonballs, remember? We have different sizes in our arsenal.
 
-We have the [misogyny intrinsic shunt probe](https://codeberg.org/timthepost/semsage/src/branch/main/train/Aldous_2-0#L1195) at a whopping 32 phrases, which is a cartoon-sized cannonball, and the full breadth we can put in a centroid population at this precision -- both in floating point and in dimensionality of text embeddings themselves. 
+We have the [misogyny intrinsic shunt probe](https://github.com/splinterhq/semsage/src/branch/main/train/Aldous_2-0#L1195) at a whopping 32 phrases, which is a cartoon-sized cannonball, and the full breadth we can put in a centroid population at this precision -- both in floating point and in dimensionality of text embeddings themselves. 
 
 Beyond this, we begin overfitting into false-positive territory and strongly reducing the potential for successful collapse.
 
-Misandry is represented with [only eight phrases in its population](https://codeberg.org/timthepost/semsage/src/branch/main/train/Aldous_2-0#L1234) (and also weirdly starts on line 1234) for two reasons: it's not developed as extensively because it isn't encountered as much in our language _as embedders and tokenizers know it_ so it's harder to isolate as a vibe. Don't forget it is _also represented_ in sexism, because sexism also affects men.
+Misandry is represented with [only eight phrases in its population](https://github.com/splinterhq/semsage/src/branch/main/train/Aldous_2-0#L1234) (and also weirdly starts on line 1234) for two reasons: it's not developed as extensively because it isn't encountered as much in our language _as embedders and tokenizers know it_ so it's harder to isolate as a vibe. Don't forget it is _also represented_ in sexism, because sexism also affects men.
 
 Building these to 25 phrases each would require coordinated effort, which is why we're inviting collaboration rather than asking volunteers to do it twice.
 
@@ -266,7 +266,7 @@ We will be working entirely in conjunction with the companies themselves, and I 
 
 Phrases that you contribute will be used to Train "rain", a Metric DACE (Diagonal Affective Covariance Estimation) model created to help explore the space. It will allow us to detect the patterns and project the vectors your phrases illustrate orthogonally onto specimen responses being examined for 'collapse,' which is how we prove they were beyond "_almost certainly there_" which is the most objective water mark you can hope to strike in a space that exists purely to be interpreted. 
 
-Phrases will be distributed under the terms of the [Apache2 Software License](https://blog.foreshock.io/licensing/). Please also familiarize yourself with the project's [code of conduct](https://codeberg.org/timthepost/semsage/src/branch/main/CODE_OF_CONDUCT.md) to answer any questions about safety or situational expectations.
+Phrases will be distributed under the terms of the [Apache2 Software License](https://blog.foreshock.io/licensing/). Please also familiarize yourself with the project's [code of conduct](https://github.com/splinterhq/semsage/src/branch/main/CODE_OF_CONDUCT.md) to answer any questions about safety or situational expectations.
 
 You will not be compensated monetarily for your participation. Your contribution may ultimately not be used in this research,
 even if initially accepted, for practical or mathematical purposes that weren't initially obvious.

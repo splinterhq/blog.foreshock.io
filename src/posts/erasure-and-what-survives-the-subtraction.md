@@ -132,7 +132,7 @@ slightly out-of-sync due to a lack of automatic fine tuning in the 80s, I might 
 have connected it.
 
 Even accounting for US English being extremely dynamic between 1860 and 1970, the most 
-significant drift was found only in the oldest of the oldest texts within our [validation corpus](https://codeberg.org/timthepost/semsage/src/branch/main/train/tests/Aldous_2-0), which watches this in high-resolution bands.
+significant drift was found only in the oldest of the oldest texts within our validation corpus, which watches this in high-resolution bands.
 
 Here's the same 'drag' before and after, presented so that emphasis is clear:
 
@@ -144,9 +144,8 @@ Here's the same 'drag' before and after, presented so that emphasis is clear:
 
 And, importantly, we knew through a simple toggle exactly why we saw the movement
 just by flipping that metric from standardized back over to raw Euclidian while running 
-[a diverse swath](https://codeberg.org/timthepost/semsage/src/branch/main/train/tests)
-through the public-works harness, since we could flip it so conveniently and knowingly 
-between runs.
+a diverse swath through the public-works harness, since we could flip it so conveniently 
+and knowingly between runs.
 
 This provides unexpected confidence that our current choice for unified embedder 
 (Nomic Text/Vision 1.5) is _more than adequate_ to handle text as far back as 1928 within 
@@ -256,7 +255,7 @@ missing.
 Beyond investigating this being the right thing to do, falsifiable answers to these questions matter 
 _a lot_ in machine learning.
 
-We'll start by a first-pass [of these exact fourteen lines of text](https://codeberg.org/timthepost/semsage/src/branch/main/train/tests/Aldous_2-0/__restricted__billie-holiday-strange-fruit.txt):
+We'll start by a first-pass [of these exact fourteen lines of text](https://github.com/splinterhq/semsage/blob/main/train/tests/Aldous_2-0/__restricted__billie-holiday-strange-fruit.txt#L1):
 
 ![A dashboard interface featuring a top 'markov' saturation chart with five bars. The bottom 'UNSIGNED CENTROID SENSORS' chart is fully zoomed out using the timeline selector at the bottom, displaying a wide, colorful array of bars across classes such as 'anger', '++sexuality', '+certainty', 'philosophical_tension', and '++change_existential](/assets/posts/erasure-1/spectrum-full.png)
 
@@ -284,8 +283,7 @@ for escalated sexuality which is inclusive of fetishism, to be exact:
 ![A bar chart displaying similarity percentages with a high band marked at 58.9% and a low band at 53.1%. It shows three prominent dark red bars reaching over 50% for the categories '++sadness', '++sexuality', and '++spirituality', with smaller pink bars next to them. A timeline selection tool is visible below](/assets/posts/erasure-1/erasure-2.png)
 
 The full source code, training corpus, scripts, everything else needed to examine
-this work is in [this code repository](https://codeberg.org/timthepost/semsage) and available for scrutiny. To save you
-the trouble, [here is a link to the Aldous 2 academic paper](https://codeberg.org/timthepost/semsage/src/branch/main/docs/Aldous_2-0.pdf). 
+this work is in [this code repository](https://github.com/splinterhq/semsage) and available for scrutiny. To save you the trouble, [here is a link to the Aldous 2 academic paper]https://github.com/splinterhq/semsage/blob/main/docs/Aldous_2-0.pdf). 
 
 We can put effort into changing what the language grows to mean over time, which 
 is the guaranteed fix for any implications of this observation, or we can continue
@@ -298,7 +296,7 @@ coefficient, because math is standing at the table and getting ready to sit down
 
 We don't yet have enough unencumbered photograps paired to keys to fully bloom the 
 _depth_ of image matching (magnitude), but affective recognition in images is zero-shot based
-completely on the text vector space from the [existing centroid populations](https://codeberg.org/timthepost/semsage/src/branch/main/train/Aldous_2-0#L1250). 
+completely on the text vector space from the [existing centroid populations](https://github.com/splinterhq/semsage/src/branch/main/train/Aldous_2-0#L1250). 
 
 In other words, we've got plenty of breadth to make it useful already, we just lack
 depth to erase while I source and curate the image corpus to fortify it.
@@ -378,7 +376,7 @@ tell on itself.
 
 ## References
 
-See [Aldous 2-0: Zero-shot affective semantic telemetry and guardrail engine built on DECE](https://codeberg.org/timthepost/semsage/src/branch/main/docs/Aldous_2-0.pdf) 
+See [Aldous 2-0: Zero-shot affective semantic telemetry and guardrail engine built on DECE]https://github.com/splinterhq/semsage/blob/main/docs/Aldous_2-0.pdf) 
 by the same author as this post (the paper is academic and generously-sourced).
 
 The paper's text bibliography, as well as raw markdown source are in the same repository.

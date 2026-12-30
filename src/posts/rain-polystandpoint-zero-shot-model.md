@@ -201,7 +201,7 @@ researchers working under it - we are not a funded commercial lab.
 We're doing this work because they _can't_ due to circumstances, and they need 
 it to be right in order for it to be useful in creating change.
 
-The good news here, is, [SemSage already has self-guiding semantic editors](https://codeberg.org/timthepost/semsage/src/branch/main/app/exp)
+The good news here, is, SemSage already has self-guiding semantic editors
 that can be repurposed to help the user know in advance if their contribution will
 meet the objective submission criteria or not. Math makes this call, not the human
 researchers.
@@ -334,7 +334,7 @@ frank conversation about the prevalence of these much more subtle arcs in LLM ad
 output, and how it's impacting things like early teen fiction, and future studies. This
 is one very _good_ all-around start and it feels great to contribute to.
 
-The engineering to do it [now exists in the SemSage 'main' branch](https://codeberg.org/timthepost/semsage/src/branch/main/README_polystandpoint.md); 
+The engineering to do it [now exists in the SemSage 'main' branch](https://github.com/splinterhq/semsage/src/branch/main/README_polystandpoint.md); 
 what's needed now are the standpoint population phrase communities, which is why this
 post is so focused on diligence in collection, use, disclosure and licensing.
 
@@ -363,7 +363,8 @@ forward.
 
 <sub>
 
-Artifacts from this phase [are in this git repository](https://codeberg.org/ForeshockResearch/presupposition-deconstruction-phase-1). Additional validation is running as budget allows; completion of a self-contained 
-verifiable case is expected by end of 2026 *to land in that repository*.
+Artifacts from this phase [are returining soon when we finish host migration](). Additional 
+validation is running as budget allows; completion of a self-contained verifiable case is 
+expected by end of 2026 / start of 2027 *to land in that repository*.
 
 </sub>

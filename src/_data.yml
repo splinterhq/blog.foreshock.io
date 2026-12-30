@@ -6,12 +6,12 @@ home:
   eyebrow: From The Human Affective Semantic Wavefront
   title: Understanding the nature of expressed human intent, one vector at a time.
   lead: >-
-    High-signal, low-noise observations from <a href="https://foreshock.io">The Foreshock Project</a>.
+    High-signal, low-noise observations from Tim Post's Foreshock Project.
   seismograph: false
   show_eyebrow: false
 
 # Static links appended to the navigation, after the menu pages
-menu_links: [ {href: "https://foreshock.io", text: "Main Site"} ]
+menu_links: [ ]
 
 # The footer note under the logo
 footer_note: >-
@@ -46,26 +46,12 @@ footer_columns:
         href: /feed.json
       - text: Search
         href: /archive/#search
-      - text: Tim Post (LinkedIn)
-        href: https://linkedin.com/in/timthepost
-  - title: Concepts
-    links:
-      - text: DACE — the method
-        href: https://foreshock.io/concepts/dace.html
-      - text: Aldous — the model
-        href: https://foreshock.io/concepts/aldous.html
-      - text: Splinter — the substrate
-        href: https://foreshock.io/concepts/splinter.html
-      - text: SemSage — the toolkit
-        href: https://foreshock.io/concepts/semsage.html
   - title: Project
     links:
-      - text: Main Website
-        href: https://foreshock.io
       - text: Glossary
         href: /glossary/
-      - text: Source on Codeberg
-        href: https://codeberg.org/timthepost/semsage
+      - text: Models, Training &amp; Inference on Github
+        href: https://github.com/splinterhq/semsage
 
 # Metas plugin https://lume.land/plugins/metas/#description
 metas:
